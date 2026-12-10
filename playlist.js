@@ -357,6 +357,7 @@ const characterSongPlaylist = [
   { title: "温泉 - ONSEN -", videoId: "AjcfFCy-emA", composer: "温泉開発部 / 夕野ヨシミ(IOSYS) / KARUT", context: "", imageUrl: "https://i.ytimg.com/vi/AjcfFCy-emA/hqdefault.jpg" },
   { title: "笑顔お祭りわっしょい！", videoId: "baRkEZ_mLC8", composer: "お祭り運営委員会 / 夕野ヨシミ(IOSYS) / ミディ", context: "", imageUrl: "https://i.ytimg.com/vi/baRkEZ_mLC8/hqdefault.jpg" },
   { title: "特殊交易部はやめられない", videoId: "7FwC_TXmKpM", composer: "特殊交易部 / 夕野ヨシミ(IOSYS) / KARUT", context: "", imageUrl: "https://i.ytimg.com/vi/7FwC_TXmKpM/hqdefault.jpg" },
+  { title: "咲き継ぐ百花", videoId: "EjWRzion4-c", composer: "百花繚乱紛争調停委員会 / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/EjWRzion4-c/hqdefault.jpg" },
   
   { title: "あゆみ", videoId: "_Dd0HKNakSY", composer: "シロコ(CV:小倉唯) / 夕野ヨシミ(IOSYS) / Nor", context: "", imageUrl: "https://i.ytimg.com/vi/_Dd0HKNakSY/hqdefault.jpg" },
   { title: "これが私のハードボイルド！？", videoId: "D0P7GouqHJ0", composer: "アル(CV:近藤玲奈) / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/D0P7GouqHJ0/hqdefault.jpg" },
@@ -385,9 +386,10 @@ const characterSongPlaylist = [
   { title: "背筋を伸ばして", videoId: "CIPt88ryULE", composer: "ツクヨ(CV:後藤彩佐) / 夕野ヨシミ(IOSYS) / EmoCosine", context: "", imageUrl: "https://i.ytimg.com/vi/CIPt88ryULE/hqdefault.jpg" },
 　{ title: "伝う距離、綾なす色", videoId: "KnMyNvf30M8", composer: "キキョウ(CV:小松未可子) / john=hive(IOSYS) / Nor", context: "", imageUrl: "https://i.ytimg.com/vi/KnMyNvf30M8/hqdefault.jpg" },
   { title: "I May…", videoId: "-karXD6cEvU", composer: "カズサ(CV:夏吉ゆうこ) / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/-karXD6cEvU/hqdefault.jpg" },
+  { title: "段々と夢中になぁ～る", videoId: "EkOq6ZLj50E", composer: "サツキ(CV:櫻井浩美) / john=hive(IOSYS) / EmoCosine", context: "", imageUrl: "https://i.ytimg.com/vi/EkOq6ZLj50E/hqdefault.jpg" },
+  { title: "宵にほどけて", videoId: "omOxBxD6qO4", composer: "キサキ(CV:相坂優歌) / 夕野ヨシミ(IOSYS) / KARUT", context: "", imageUrl: "https://i.ytimg.com/vi/omOxBxD6qO4/hqdefault.jpg" },
   
-  { title: "Clear Morning", videoId: "rFeBMv98X30", composer: "小倉 唯", context: "", imageUrl: "https://i.ytimg.com/vi/rFeBMv98X30/hqdefault.jpg" },
-  { title: "わたしたちのクエスト", videoId: "aX5VlSJLDb4", composer: "モモイ(CV.徳井青空) / ミドリ(CV.高田憂希) / ユズ(CV.寺澤百花) / アリス(CV.田中美海) / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/aX5VlSJLDb4/hqdefault.jpg" },
+  
   { title: "優しさの記憶", videoId: "GXh57ZcnyYg", composer: "鹿乃 / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/GXh57ZcnyYg/hqdefault.jpg" },
   { title: "夢路の花", videoId: "y3Yl6AbMq5c", composer: "ヒナ(CV:広橋涼) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/y3Yl6AbMq5c/hqdefault.jpg" },
   { title: "彩りキャンバス", videoId: "w5WvFaxj2sg", composer: "SUGAR RUSH / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/w5WvFaxj2sg/hqdefault.jpg" },
@@ -398,8 +400,11 @@ const characterSongPlaylist = [
   { title: "Someday Certainly", videoId: "9g0OSFtY3_w", composer: "スズミ（CV:社本悠) / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/9g0OSFtY3_w/hqdefault.jpg" },
   { title: "憧れの残響", videoId: "VzuxBfVDQrk", composer: "DAZBEE / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/VzuxBfVDQrk/hqdefault.jpg" },
   { title: "KAGEROU", videoId: "aQiNBLWvynk", composer: "ニコ（CV:浅見香月) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/aQiNBLWvynk/hqdefault.jpg" },
+  { title: "Remember Again", videoId: "-yaS51-z6HE", composer: "イロハ（CV:福圓美里）/ 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/-yaS51-z6HE/hqdefault.jpg" },
+  { title: "Clear Morning", videoId: "rFeBMv98X30", composer: "小倉 唯", context: "", imageUrl: "https://i.ytimg.com/vi/rFeBMv98X30/hqdefault.jpg" },
   { title: "キラメクMiLieへ", videoId: "5kLgrWJLl5o", composer: "アリス(CV:田中美海) / アル(CV:近藤玲奈) / ヒフミ(CV:本渡楓) / ユウカ(CV:春花らん) / 夕野ヨシミ(IOSYS) / KOJI oba", context: "", imageUrl: "https://i.ytimg.com/vi/5kLgrWJLl5o/hqdefault.jpg" },
   { title: "かがやきサマーデイズ", videoId: "JdS_dxy5AWY", composer: "ホシノ(CV:花守ゆみり) / シロコ(CV:小倉唯) / ノノミ(CV:三浦千幸) / セリカ(CV:大橋彩香) / アヤネ(CV:原田彩楓) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/JdS_dxy5AWY/hqdefault.jpg" },
+  { title: "わたしたちのクエスト", videoId: "aX5VlSJLDb4", composer: "モモイ(CV.徳井青空) / ミドリ(CV.高田憂希) / ユズ(CV.寺澤百花) / アリス(CV.田中美海) / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/aX5VlSJLDb4/hqdefault.jpg" },
   { title: "LA LA RUN!", videoId: "QPPuW4MVMuc", composer: "ヒナ(CV:広橋涼) / セナ(CV:大西沙織) / セリナ(CV:涼本あきほ) / Nor / YUC'e", context: "", imageUrl: "https://i.ytimg.com/vi/QPPuW4MVMuc/hqdefault.jpg" },
   { title: "ワンダー・ファニー・ハーモニー", videoId: "aash9swZqFM", composer: "サクラコ(CV:加隈亜衣) / ヒナタ(CV:日高里菜) / マリー(CV:小澤亜李) / ウイ(CV:後藤沙緒里) / シミコ(CV:富田美憂) / ヒフミ(CV:本渡楓) / アズサ(CV:種田梨沙) / ハナコ(CV:豊田萌絵) / コハル(CV:赤尾ひかる) / ミカ(CV:東山奈央) / ツルギ(CV:小林ゆう) / イチカ(CV:鷲見友美ジェナ) / 夕野ヨシミ(IOSYS) / Mitsukiyo", context: "", imageUrl: "https://i.ytimg.com/vi/aash9swZqFM/hqdefault.jpg" },
   { title: "澄んだ青空、萌ゆる心", videoId: "zR8UxXTH9O4", composer: "カスミ(CV.上坂すみれ) / ユカリ(CV.村上まなつ) / モミジ(CV.大亀あすか) / ハレ(CV.貝原玲奈)/ エイミ(CV.松永あかね)", context: "", imageUrl: "https://i.ytimg.com/vi/zR8UxXTH9O4/hqdefault.jpg" },
