@@ -425,7 +425,7 @@ body::after{content:"";position:fixed;bottom:0;left:0;right:0;height:7px;backgro
 main{justify-content:center;max-width:1100px;gap:12px}
 h1{font-size:clamp(28px,5vw,58px);font-style:italic;color:#527fb8;text-shadow:2px 2px white,-2px -2px white,0 4px #f5afd3;margin:0 0 20px}
 main:has(#game-view[style*="display: flex"])>h1,main:has(.screen[style*="display: block"])>h1{display:none}
-#main-menu{margin:0;max-width:850px;display:grid;gap:14px}
+#main-menu{margin:0;max-width:850px;gap:14px}
 #main-menu button,#choices button{width:100%;max-width:none;margin:0;min-height:58px}
 button,.yt-button{font-size:clamp(14px,1.7vw,20px);padding:12px 18px;margin:4px;outline-offset:4px;color:#293c58}
 button::before,.yt-button::before{transform:none;border-radius:9px;background:#fffffff0;border:1px solid #b7c9e8;box-shadow:0 3px 0 #b7c9e866}
@@ -464,6 +464,7 @@ input[type=range]{accent-color:#527fb8;vertical-align:middle}
 footer{max-width:100%;font-size:12px}
 @media(min-width:768px){#main-menu{flex-direction:row;flex-wrap:wrap;justify-content:center}#main-menu button{width:calc(50% - 8px);min-height:78px}}
 @media(max-width:767px){body{padding:18px 14px 24px}#main-menu{gap:12px}#choices button{min-height:64px}#control-buttons button{flex:1 1 40%;min-height:44px}#control-buttons button[onclick="initGame()"]{flex-basis:100%}#archive-grid{max-height:58dvh}.setting-item label{display:block;margin:0 0 6px}#stats-screen .achievement{padding:8px!important}}
+.stats-tabs button[aria-pressed="true"]::before{background:#d9e8ff;border-color:#527fb8}.archive-card:focus-visible{outline:3px solid #456da9}#choices>div{width:100%;display:grid;gap:10px}#stats-screen section[hidden]{display:none}#stats-screen #achievements-panel>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
   </style>
