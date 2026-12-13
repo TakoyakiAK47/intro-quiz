@@ -65,22 +65,22 @@
 
 
     /* Endless streak panel: uses existing achievement milestones. */
-    #endless-panel { display:none; width:100%; padding:16px 18px; border:1px solid #cbb9eb; border-radius:16px; background:linear-gradient(135deg,#fffafd,#f4efff); text-align:center; box-shadow:0 4px 16px #8060b01c; }
+    #endless-panel { display:none; width:100%; padding:16px 18px; border:1px solid var(--border-color); border-top:4px solid #bca5ed; border-radius:16px; background:linear-gradient(135deg,#ffffffed,#eaf2ff); text-align:center; box-shadow:var(--shadow); }
     #endless-panel[hidden], #endless-record-card[hidden] { display:none!important; }
-    .endless-eyebrow { font-size:12px; font-weight:800; letter-spacing:.15em; color:#7050a0; }
-    #endless-combo { margin:2px 0 8px; font-size:clamp(34px,8vw,64px); font-weight:900; line-height:1.2; color:var(--endless-accent,#9a6ed7); font-variant-numeric:tabular-nums; }
-    #endless-panel .endless-milestones { display:flex; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; color:#5f5176; }
-    .endless-track { margin:10px 0 8px; width:100%; height:12px; overflow:hidden; border-radius:999px; background:#e5dff0; }
-    #endless-progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#9a6ed7,var(--endless-accent,#9a6ed7)); border-radius:inherit; transition:width .35s ease; }
-    #endless-next { font-size:13px; color:#5f5176; }
-    #endless-best { margin-top:8px; font-size:13px; font-weight:700; color:#7050a0; }
+    .endless-eyebrow { font-size:12px; font-weight:800; letter-spacing:.15em; color:var(--blue-primary); }
+    #endless-combo { margin:2px 0 8px; font-size:clamp(34px,8vw,64px); font-weight:900; line-height:1.2; color:var(--endless-accent,var(--blue-secondary)); font-variant-numeric:tabular-nums; }
+    #endless-panel .endless-milestones { display:flex; justify-content:space-between; gap:8px; font-size:13px; font-weight:700; color:var(--grey-dark); }
+    .endless-track { margin:10px 0 8px; width:100%; height:12px; overflow:hidden; border-radius:999px; background:#d9e8ff; }
+    #endless-progress-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--blue-secondary),var(--endless-accent,var(--blue-secondary))); border-radius:inherit; transition:width .35s ease; }
+    #endless-next { font-size:13px; color:var(--grey-dark); }
+    #endless-best { margin-top:8px; font-size:13px; font-weight:700; color:var(--blue-primary); }
     #endless-panel.endless-celebrate { animation:endless-pulse .6s ease; }
-    @keyframes endless-pulse { 50% { box-shadow:0 0 0 7px #a37cdc40; transform:scale(1.015); } }
-    #endless-record-card { width:100%; padding:20px; border:1px solid #cbb9eb; border-radius:16px; text-align:center; background:linear-gradient(135deg,#fffafd,#f1e9ff); }
-    #endless-record-card h2 { margin:0 0 12px; color:#7050a0; font-size:22px; }
-    #endless-record-card .record-combo { font-size:clamp(36px,9vw,64px); line-height:1.15; font-weight:900; color:#9264ce; }
-    #endless-record-card p { margin:8px 0; color:#55456c; }
-    #endless-record-card .record-new-best { font-weight:800; color:#7850bc; }
+    @keyframes endless-pulse { 50% { box-shadow:0 0 0 7px #8fb5f740; transform:scale(1.015); } }
+    #endless-record-card { width:100%; padding:20px; border:1px solid var(--border-color); border-radius:16px; text-align:center; background:linear-gradient(135deg,#ffffffed,#eaf2ff); }
+    #endless-record-card h2 { margin:0 0 12px; color:var(--blue-primary); font-size:22px; }
+    #endless-record-card .record-combo { font-size:clamp(36px,9vw,64px); line-height:1.15; font-weight:900; color:var(--blue-secondary); }
+    #endless-record-card p { margin:8px 0; color:var(--text-dark); }
+    #endless-record-card .record-new-best { font-weight:800; color:var(--blue-primary); }
     @media(prefers-reduced-motion:reduce){#endless-panel.endless-celebrate{animation:none}}
 
     #game-view { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 800px; gap: 0.5em; }
