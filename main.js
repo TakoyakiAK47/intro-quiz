@@ -35,6 +35,8 @@ let correctAnswer = '';
 let currentVideoId = '';
 let currentSongTitle = ''; 
 let gameTimer = null;
+let nextStepTimer = null;
+let gameEnded = false;
 let gameData = {};
 let currentPlaylist = [];
 let answeredVideos = [];
@@ -128,6 +130,7 @@ function onPlayerStateChange(event) {
 
 function showScreen(screenId) {
     document.querySelectorAll('.screen, #main-menu, #game-view').forEach(el => el.style.display = 'none');
+    document.querySelector('main > h1').hidden = screenId !== 'main-menu';
     const target = document.getElementById(screenId);
     if (target) {
         target.style.display = (screenId === 'game-view' || screenId === 'main-menu') ? 'flex' : 'block';
@@ -135,6 +138,8 @@ function showScreen(screenId) {
 }
 
 function initGame() {
+    clearTimeout(nextStepTimer);
+    gameEnded = true;
     gameState.mode = GAME_MODES.MENU;
     if (gameTimer) clearInterval(gameTimer);
     
@@ -294,8 +299,11 @@ function showSoundArchive() {
                 </div>
             `;
             
+            card.tabIndex = 0;
+            card.setAttribute('role', 'link');
+            card.onkeydown = e => { if (e.key === 'Enter') card.click(); };
             card.onclick = () => {
-                window.open(`https://www.youtube.com/watch?v=${song.videoId}`, '_blank');
+                window.open(`https://www.youtube.com/watch?v=${song.videoId}`, '_blank', 'noopener,noreferrer');
             };
 
             grid.appendChild(card);
@@ -310,6 +318,8 @@ function showSoundArchive() {
 }
 
 function launchQuiz() {
+    clearTimeout(nextStepTimer);
+    gameEnded = false;
     gameState.score = 0;
     gameState.totalQuestions = 0;
     gameState.endlessStreak = 0;
@@ -590,7 +600,8 @@ function scheduleNextStep(isCorrect) {
     
     const delay = isGameOver ? GAME_OVER_DELAY : (gameState.mode === GAME_MODES.TIMED ? NEXT_QUESTION_DELAY : EXTENDED_RESULT_DELAY);
 
-    setTimeout(() => {
+    nextStepTimer = setTimeout(() => {
+        if (gameEnded) return;
         if (isGameOver) {
             endGame();
         } else {
@@ -630,6 +641,9 @@ function shareResult() {
 }
 
 function endGame() {
+    if (gameEnded) return;
+    gameEnded = true;
+    clearTimeout(nextStepTimer);
     if (gameTimer) clearInterval(gameTimer);
     gameTimer = null;
     gameState.answerChecked = true;
@@ -726,19 +740,29 @@ function showStatsScreen() {
 
     container.innerHTML = `
         <h2>実績 & 統計</h2>
-        <h3>ハイスコア</h3>
+        <div class="stats-tabs"><button id="scores-tab">統計</button><button id="achievements-tab">実績</button></div>
+        <section id="scores-panel"><h3>ハイスコア</h3>
         <p>ノーマル: <strong>${gameData.stats.highScores.normal || 0}</strong></p>
         <p>タイムアタック: <strong>${gameData.stats.highScores.timed || 0}</strong></p>
         <p>エンドレス: <strong>${gameData.stats.highScores.endless || 0}</strong></p>
         <p>作曲者クイズ: <strong>${gameData.stats.highScores.composer_quiz || 0}</strong></p>
-        <h3 style="margin-top: 2em;">実績 (${unlockedCount}/${achievementTiers.length})</h3>
+        </section><section id="achievements-panel" hidden><h3>実績 (${unlockedCount}/${achievementTiers.length})</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1em; margin-bottom: 2em;">
             ${achievementsHTML}
         </div>
-        <button id="stats-back-btn">ホームに戻る</button>
+        </section><button id="stats-back-btn">ホームに戻る</button>
         <button id="reset-data-btn">データリセット</button>
     `;
 
+    const switchStats = (achievements) => {
+        document.getElementById('scores-panel').hidden = achievements;
+        document.getElementById('achievements-panel').hidden = !achievements;
+        document.getElementById('scores-tab').setAttribute('aria-pressed', String(!achievements));
+        document.getElementById('achievements-tab').setAttribute('aria-pressed', String(achievements));
+    };
+    document.getElementById('scores-tab').onclick = () => switchStats(false);
+    document.getElementById('achievements-tab').onclick = () => switchStats(true);
+    switchStats(false);
     document.getElementById('stats-back-btn').onclick = initGame;
     document.getElementById('reset-data-btn').onclick = () => {
         if (confirm('すべての実績とハイスコアをリセットします。よろしいですか？')) {
@@ -774,7 +798,7 @@ function updateProgressIndicator() {
     
     if (gameState.mode === GAME_MODES.NORMAL) {
         const maxQ = gameData.settings.normalQuestions;
-        if (domElements.progressText) domElements.progressText.textContent = `Question ${gameState.totalQuestions + 1} / ${maxQ}`;
+        if (domElements.progressText) domElements.progressText.textContent = `Question ${Math.min(gameState.totalQuestions + 1, maxQ)} / ${maxQ}`;
         if (domElements.progressBarFill) domElements.progressBarFill.style.width = `${(gameState.totalQuestions / maxQ) * 100}%`;
         container.style.display = 'block';
         if (domElements.progressBarWrapper) domElements.progressBarWrapper.style.display = 'block';
