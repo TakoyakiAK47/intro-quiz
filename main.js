@@ -13,15 +13,15 @@ const GAME_MODES = {
 
 
 const ENDLESS_TIERS = [
-    { count: 0, label: 'START', color: '#9a6ed7' },
-    { count: 10, label: 'NORMAL', color: '#9a6ed7' },
-    { count: 20, label: 'HARD', color: '#9272d6' },
-    { count: 50, label: 'VERYHARD', color: '#6f83e6' },
-    { count: 100, label: 'HARDCORE', color: '#e09a46' },
-    { count: 150, label: 'EXTREME', color: '#dc707a' },
-    { count: 250, label: 'INSANE', color: '#cf5a9e' },
-    { count: 500, label: 'TORMENT', color: '#ad5cba' },
-    { count: 1000, label: 'LUNATIC', color: '#7b5de1' }
+    { count: 0, label: 'START', color: '#527fb8' },
+    { count: 10, label: 'NORMAL', color: '#456da9' },
+    { count: 20, label: 'HARD', color: '#527fb8' },
+    { count: 50, label: 'VERYHARD', color: '#456da9' },
+    { count: 100, label: 'HARDCORE', color: '#52698e' },
+    { count: 150, label: 'EXTREME', color: '#456da9' },
+    { count: 250, label: 'INSANE', color: '#527fb8' },
+    { count: 500, label: 'TORMENT', color: '#52698e' },
+    { count: 1000, label: 'LUNATIC', color: '#456da9' }
 ];
 
 function updateEndlessPanel(previousStreak = null) {
