@@ -11,6 +11,76 @@ const GAME_MODES = {
     ARCHIVE: 'archive'
 };
 
+
+const ENDLESS_TIERS = [
+    { count: 0, label: 'START', color: '#527fb8' },
+    { count: 10, label: 'NORMAL', color: '#456da9' },
+    { count: 20, label: 'HARD', color: '#527fb8' },
+    { count: 50, label: 'VERYHARD', color: '#456da9' },
+    { count: 100, label: 'HARDCORE', color: '#52698e' },
+    { count: 150, label: 'EXTREME', color: '#456da9' },
+    { count: 250, label: 'INSANE', color: '#527fb8' },
+    { count: 500, label: 'TORMENT', color: '#52698e' },
+    { count: 1000, label: 'LUNATIC', color: '#456da9' }
+];
+
+function updateEndlessPanel(previousStreak = null) {
+    const panel = document.getElementById('endless-panel');
+    if (!panel) return;
+    const active = gameState.mode === GAME_MODES.ENDLESS;
+    panel.hidden = !active;
+    panel.style.display = active ? 'block' : 'none';
+    if (!active) return;
+
+    const streak = gameState.endlessStreak;
+    const current = [...ENDLESS_TIERS].reverse().find(tier => streak >= tier.count);
+    const next = ENDLESS_TIERS.find(tier => tier.count > streak);
+    const progress = next ? (streak - current.count) / (next.count - current.count) * 100 : 100;
+    const accent = current.color;
+    panel.style.setProperty('--endless-accent', accent);
+    document.getElementById('endless-combo').textContent = `${streak} COMBO`;
+    document.getElementById('endless-current-tier').textContent = current.label;
+    document.getElementById('endless-next-tier').textContent = next ? next.label : 'MAX';
+    const track = document.getElementById('endless-progress-track');
+    track.setAttribute('aria-valuenow', String(Math.round(progress)));
+    document.getElementById('endless-progress-fill').style.width = `${progress}%`;
+    document.getElementById('endless-next').textContent = next
+        ? `次の実績解除まであと${next.count - streak}問`
+        : 'すべての実績を解除しました！';
+    document.getElementById('endless-best').textContent =
+        `自己ベスト: ${gameData.stats.highScores.endless || 0}問`;
+
+    if (previousStreak !== null && current.count > 0 &&
+        previousStreak < current.count && streak >= current.count) {
+        panel.classList.remove('endless-celebrate');
+        void panel.offsetWidth;
+        panel.classList.add('endless-celebrate');
+    } else if (previousStreak === null) {
+        panel.classList.remove('endless-celebrate');
+    }
+}
+
+function renderEndlessRecord(previousBest) {
+    const card = document.getElementById('endless-record-card');
+    if (!card) return;
+    const streak = gameState.endlessStreak;
+    const best = gameData.stats.highScores.endless || 0;
+    const tier = [...ENDLESS_TIERS].reverse().find(item => streak >= item.count);
+    const newBest = streak > previousBest;
+    card.innerHTML = `
+        <h2>ENDLESS RECORD</h2>
+        <div class="record-combo"></div>
+        <p class="record-tier"></p>
+        <p class="record-best"></p>
+        <p class="record-new-best"></p>
+    `;
+    card.querySelector('.record-combo').textContent = `${streak} COMBO`;
+    card.querySelector('.record-tier').textContent = `到達ランク: ${tier.label}`;
+    card.querySelector('.record-best').textContent = `自己ベスト: ${best}問`;
+    card.querySelector('.record-new-best').textContent = newBest ? '🏆 NEW RECORD!' : '';
+    card.hidden = false;
+}
+
 const defaultGameData = {
     settings: {
         normalQuestions: 10,
@@ -161,6 +231,10 @@ function initGame() {
     }
     
     showScreen('main-menu');
+    const endlessPanel = document.getElementById('endless-panel');
+    if (endlessPanel) endlessPanel.hidden = true;
+    const endlessRecord = document.getElementById('endless-record-card');
+    if (endlessRecord) endlessRecord.hidden = true;
     if (domElements.footer) domElements.footer.style.display = 'none'; 
     
     const container = domElements.mainMenu;
@@ -320,6 +394,7 @@ function showSoundArchive() {
 function launchQuiz() {
     clearTimeout(nextStepTimer);
     gameEnded = false;
+    gameState.runStartingEndlessBest = gameData.stats.highScores.endless || 0;
     gameState.score = 0;
     gameState.totalQuestions = 0;
     gameState.endlessStreak = 0;
@@ -348,6 +423,8 @@ function launchQuiz() {
     }
     
     showScreen('game-view');
+    const endlessRecord = document.getElementById('endless-record-card');
+    if (endlessRecord) endlessRecord.hidden = true;
     if (domElements.gameControlsContainer) domElements.gameControlsContainer.style.display = 'block';
 
     if (gameState.mode === GAME_MODES.TIMED) {
@@ -567,9 +644,11 @@ function processCorrectAnswer() {
     }
 
     if (gameState.mode === GAME_MODES.ENDLESS || gameState.mode === GAME_MODES.COMPOSER_QUIZ) {
+        const previousStreak = gameState.endlessStreak;
         gameState.endlessStreak++;
         if (gameState.mode === GAME_MODES.ENDLESS) {
             updateEndlessAchievements();
+            updateEndlessPanel(previousStreak);
         } else {
             if (gameState.endlessStreak > (gameData.stats.highScores.composer_quiz || 0)) {
                 gameData.stats.highScores.composer_quiz = gameState.endlessStreak;
@@ -653,6 +732,8 @@ function endGame() {
     }
 
     if (domElements.progressContainer) domElements.progressContainer.style.display = 'none';
+    const endlessPanel = document.getElementById('endless-panel');
+    if (endlessPanel) endlessPanel.hidden = true;
     if (domElements.timeDisplay) domElements.timeDisplay.style.display = 'none';
     if (domElements.gameControlsContainer) domElements.gameControlsContainer.style.display = 'none';
 
@@ -667,6 +748,7 @@ function endGame() {
         } catch (e) { console.warn("Result video load failed", e); }
     }
 
+    const previousEndlessBest = gameState.runStartingEndlessBest || 0;
     let resultMessage = '';
     if (gameState.mode === GAME_MODES.TIMED) {
         if (gameState.score > (gameData.stats.highScores.timed || 0)) gameData.stats.highScores.timed = gameState.score;
@@ -677,6 +759,7 @@ function endGame() {
         resultMessage = `🎉 終了！ スコア: ${gameState.score}/${gameState.totalQuestions} (正答率: ${accuracy}%)`;
     } else if (gameState.mode === GAME_MODES.ENDLESS) {
         resultMessage = `🎉 ゲームオーバー！ 今回の記録: ${gameState.endlessStreak}問`;
+        renderEndlessRecord(previousEndlessBest);
     } else if (gameState.mode === GAME_MODES.COMPOSER_QUIZ) {
         resultMessage = `🎉 作曲者クイズ終了！ 連続正解: ${gameState.endlessStreak}問`;
     }
@@ -775,6 +858,7 @@ function showStatsScreen() {
 
 function updateUIState() {
     updateScore();
+    updateEndlessPanel();
     updateProgressIndicator();
     updateTimeDisplay(gameState.mode === GAME_MODES.TIMED ? gameState.timeLeftMs : null);
 }
