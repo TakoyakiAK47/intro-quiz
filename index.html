@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>Blue Archive イントロクイズ</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="https://bluearchive.jp/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,20 +417,55 @@
         0 15px 0 rgba(0, 0, 0, 0.15); 
     }
 
-    body {
-        background-size: cover;
-        background-position: center center;
-        background-attachment: fixed;
-        background-repeat: no-repeat;
-        background-color: #f4f8ff; 
-        background-image: url('bg_pc.png');
-    }
 
-    @media (min-aspect-ratio: 16/9) {
-        body {
-            background-image: url('bg_pc.png');
-        }
-    }
+:root{--blue-primary:#456da9;--blue-secondary:#527fb8;--grey-dark:#344664;--grey-mid:#526581;--text-dark:#293c58;--border-color:#c6d5ec;--shadow:0 4px 12px #5275a51a}
+*{box-sizing:border-box}
+body{min-height:100dvh;padding:clamp(16px,3vw,48px);user-select:auto;background-attachment:scroll;background-image:radial-gradient(ellipse at 0% 0%,#f9cce6,transparent 50%),radial-gradient(ellipse at 100% 100%,#c5b3ee,transparent 55%),repeating-linear-gradient(130deg,transparent 0 100px,#ffffff66 100px 103px,transparent 103px 150px),linear-gradient(135deg,#d9eaff,#f7fbff 52%,#e3e5ff);background-color:#edf3ff}
+body::after{content:"";position:fixed;bottom:0;left:0;right:0;height:7px;background:linear-gradient(90deg,#8fb5f7 30%,#f5afd3 30% 55%,#bca5ed 55% 80%,#fff28d 80%);pointer-events:none}
+main{justify-content:center;max-width:1100px;gap:12px}
+h1{font-size:clamp(28px,5vw,58px);font-style:italic;color:#527fb8;text-shadow:2px 2px white,-2px -2px white,0 4px #f5afd3;margin:0 0 20px}
+main:has(#game-view[style*="display: flex"])>h1,main:has(.screen[style*="display: block"])>h1{display:none}
+#main-menu{margin:0;max-width:850px;display:grid;gap:14px}
+#main-menu button,#choices button{width:100%;max-width:none;margin:0;min-height:58px}
+button,.yt-button{font-size:clamp(14px,1.7vw,20px);padding:12px 18px;margin:4px;outline-offset:4px;color:#293c58}
+button::before,.yt-button::before{transform:none;border-radius:9px;background:#fffffff0;border:1px solid #b7c9e8;box-shadow:0 3px 0 #b7c9e866}
+button:focus-visible,.yt-button:focus-visible{outline:3px solid #456da9}
+#main-menu button::before{border-bottom:4px solid var(--accent,#8fb5f7)}
+.mode-timed{--accent:#f5afd3}.mode-endless{--accent:#bca5ed}.mode-composer_quiz{--accent:#8cd6d3}.mode-stats{--accent:#efce79}.mode-archive{--accent:#a8b6e8}
+#game-view{max-width:760px;gap:12px}
+#choices{gap:12px}
+#choices button::before{border-left:5px solid #8fb5f7}
+#choices button{font-size:clamp(16px,2vw,24px);overflow-wrap:anywhere}
+#choices button.correct::before{background:#21764e!important;border-color:#21764e!important}
+#choices button.incorrect::before{background:#a83e59!important;border-color:#a83e59!important}
+#score,.progress-bar-wrapper{display:none!important}
+#progress-container{margin:0}#progress-text,#time-display{font-size:20px!important;margin:0;color:#344664!important;text-shadow:none!important;font-variant-numeric:tabular-nums}
+#current-song-name{font-size:clamp(18px,3vw,28px);text-shadow:none;overflow-wrap:anywhere}
+#result:not(:empty){display:block;font-size:clamp(18px,3vw,28px);min-height:0;margin:0;text-shadow:none}
+#answer-details{margin:0;padding:10px;font-size:14px;width:100%}
+#control-buttons{gap:8px;margin:8px 0 0}
+#control-buttons button{color:#293c58!important;margin:0}
+#control-buttons button::before{background:#eaf2ff!important}
+#control-buttons button[onclick="initGame()"]{color:white!important}
+#control-buttons button[onclick="initGame()"]::before{background:#52698e!important}
+input[type=range]{accent-color:#527fb8;vertical-align:middle}
+.screen{padding:clamp(14px,3vw,28px);background:#ffffffed;box-shadow:var(--shadow);border:1px solid #c6d5ec}
+#archive-grid{grid-template-columns:1fr;gap:8px;max-height:60dvh;padding:2px}
+.archive-card{flex-direction:row;align-items:center;min-height:58px}
+.archive-card-thumb{width:84px;flex:none;border:0}
+.archive-card-content{padding:8px 12px;min-width:0}
+.archive-card-meta{display:none}
+.archive-card-title{overflow-wrap:anywhere}
+#archive-controls{gap:8px;margin-bottom:12px}
+#archive-search{min-width:0;width:100%;font-size:16px}
+.setting-item{margin:16px 0}.setting-item input,.setting-item select{max-width:100%}
+#start-prompt{background:#293c58bb;backdrop-filter:blur(4px)}
+#start-prompt button::before,#archive-back-btn::before{background:#456da9!important}
+footer{max-width:100%;font-size:12px}
+@media(min-width:768px){#main-menu{flex-direction:row;flex-wrap:wrap;justify-content:center}#main-menu button{width:calc(50% - 8px);min-height:78px}}
+@media(max-width:767px){body{padding:18px 14px 24px}#main-menu{gap:12px}#choices button{min-height:64px}#control-buttons button{flex:1 1 40%;min-height:44px}#control-buttons button[onclick="initGame()"]{flex-basis:100%}#archive-grid{max-height:58dvh}.setting-item label{display:block;margin:0 0 6px}#stats-screen .achievement{padding:8px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 <body>
@@ -454,7 +489,7 @@
         <p id="result"></p>
         <div id="answer-details"></div>
         <div id="game-controls-container">
-          <div style="margin: 0.5em 0;">音量: <input type="range" id="volumeSlider" min="0" max="100" value="25" /></div>
+          <div style="margin: 0.5em 0;">音量: <input aria-label="音量" type="range" id="volumeSlider" min="0" max="100" value="25" /></div>
           <div id="control-buttons">
             <button id="replayBtn">もう一度聞く</button>
             <button id="pauseBtn">再生</button>
@@ -466,7 +501,7 @@
     <div id="sound-archive-screen" class="screen">
         <h2>サウンドアーカイブ</h2>
         <div id="archive-controls">
-            <input type="text" id="archive-search" placeholder="曲名、作曲者、関連キーワードで検索..." />
+            <input type="text" id="archive-search" aria-label="楽曲検索" placeholder="曲名、作曲者、関連キーワードで検索..." />
             <button id="archive-back-btn" style="padding: 0.5em 1em; font-size: 1.1em;">戻る</button>
         </div>
         <div id="archive-grid"></div>
